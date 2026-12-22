@@ -122,20 +122,6 @@ p {
   margin-inline: auto;
 }
 
-.glow {
-  position: fixed;
-  inset: -20vh -10vw auto auto;
-  width: 70vw;
-  height: 60vh;
-  z-index: -1;
-  filter: blur(90px);
-  opacity: 0.7;
-  background: radial-gradient(closest-side at 30% 40%, var(--glow-a), transparent),
-    radial-gradient(closest-side at 60% 30%, var(--glow-b), transparent),
-    radial-gradient(closest-side at 80% 60%, var(--glow-c), transparent);
-  pointer-events: none;
-}
-
 .muted {
   color: var(--muted);
 }
@@ -308,18 +294,6 @@ p {
   margin: 1.5rem 0;
 }
 
-.arrow-link {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
-  transition: color 0.2s var(--ease);
-}
-
-.work-card:hover .arrow-link,
-.arrow-link:hover {
-  color: var(--accent);
-}
-
 .back {
   display: inline-block;
   margin-bottom: 2rem;
@@ -380,49 +354,76 @@ p {
   max-width: 760px;
 }
 
-.grid {
-  display: grid;
-  gap: 1.25rem;
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.grid--2 {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 5px;
+  width: 2px;
+  background: var(--line);
 }
 
-.card {
-  display: block;
-  padding: 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+.timeline__item {
+  position: relative;
+  padding: 0 0 2.5rem 2.25rem;
 }
 
-.work-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-height: 260px;
-  transition: transform 0.2s, box-shadow 0.2s;
+.timeline__item:last-child {
+  padding-bottom: 0;
 }
 
-.work-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.35);
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
 }
 
-.work-card p {
+.timeline__item:first-child::before {
+  background: var(--accent);
+}
+
+.timeline__item h3 {
   margin: 0;
+  font-size: 1.15rem;
 }
 
-.work-card .arrow-link {
-  margin-top: auto;
+.timeline__org {
+  margin: 0.2rem 0 0;
+  font-weight: 500;
 }
 
-.work-card__meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
+.timeline__meta {
+  margin: 0.2rem 0 0.75rem;
+  font-size: 0.85rem;
   color: var(--muted);
+}
+
+.timeline__item .prose {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.timeline__item .prose > :first-child {
+  margin-top: 0;
+}
+
+.timeline__item .prose > :last-child {
+  margin-bottom: 0;
 }
 
 .tags {
@@ -516,27 +517,6 @@ p {
   flex-direction: column;
   gap: 2rem;
   align-items: start;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin: 0 0 2.5rem;
-  padding: 1.25rem 0;
-  border-block: 1px solid var(--line);
-}
-
-.facts dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-
-.facts dd {
-  margin: 0.3rem 0 0;
-  font-weight: 500;
 }
 
 /* Memories */
@@ -704,8 +684,7 @@ p {
     font-size: 2.6rem;
   }
 
-  .about,
-  .facts {
+  .about {
     grid-template-columns: 1fr;
     gap: 2rem;
   }

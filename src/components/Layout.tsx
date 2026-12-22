@@ -39,7 +39,6 @@ export default function Layout() {
 
   return (
     <>
-      <div className="glow" aria-hidden />
       <header className="nav-wrap">
         <nav className={`nav ${open ? 'nav--open' : ''}`}>
           <button className="nav__menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Open menu">

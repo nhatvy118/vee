@@ -1,29 +1,7 @@
 import { Link } from 'react-router-dom'
-import type { Work } from '../content/work'
 import type { Memory } from '../content/memories'
 import type { Post } from '../content/posts'
 import { formatDate } from '../lib/format'
-
-export function WorkCard({ work }: { work: Work }) {
-  return (
-    <Link to={`/work/${work.slug}`} className="card work-card">
-      <div className="work-card__meta">
-        <span>{work.year}</span>
-        <span>{work.role}</span>
-      </div>
-      <h3>{work.title}</h3>
-      <p className="muted">{work.summary}</p>
-      <div className="tags">
-        {work.tags.map((t) => (
-          <span key={t} className="tag">
-            {t}
-          </span>
-        ))}
-      </div>
-      <span className="arrow-link">View project →</span>
-    </Link>
-  )
-}
 
 export function PostRow({ post }: { post: Post }) {
   return (

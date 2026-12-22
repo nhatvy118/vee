@@ -1,12 +1,15 @@
 ---
-title: Project name
-year: 2026
-role: What you did
-summary: One sentence shown on the project card.
-tags: React, Go
-link: https://example.com
+type: experience
+title: Job title (or school name for education)
+org: Company (or degree and field for education)
+kind: Full-time
+period: Jan 2026 – Present
+start: 2026-01
+location: Ho Chi Minh City
+skills: Go, PostgreSQL
 ---
 
-Copy this file to `work/your-project.md` (no leading underscore). The page lives at `/work/your-project`.
+Copy this file to `work/<name>.md` (no leading underscore). Set `type: education` for schools.
+Entries are sorted newest first by `start` (YYYY-MM).
 
-Write the story of the project in **Markdown**. Images can sit in this folder: `![Screenshot](./your-project.png)`.
+Write what you did here in **Markdown**: a short paragraph or a list of highlights.

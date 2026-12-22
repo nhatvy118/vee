@@ -1,32 +1,38 @@
 import { toDocs, toList } from './frontmatter'
 import { resolveImages } from './media'
 
-// One project per file: content/work/<slug>.md -> /work/<slug>. Files starting with "_" are ignored.
+// One entry per file: content/work/<slug>.md. `type` puts it under Experience or Education.
+// Files starting with "_" are ignored.
 
-export type Work = {
+export type Entry = {
   slug: string
+  type: 'experience' | 'education'
   title: string
-  year: string
-  role: string
-  summary: string
-  tags: string[]
-  link: string
+  org: string
+  kind: string
+  period: string
+  start: string
+  location: string
+  skills: string[]
   body: string
 }
 
 const files = import.meta.glob<string>('/content/work/[!_]*.md', { query: '?raw', import: 'default', eager: true })
 
-export const works: Work[] = toDocs(files)
+const entries: Entry[] = toDocs(files)
   .map(({ slug, dir, meta, body }) => ({
     slug,
+    type: meta.type === 'education' ? ('education' as const) : ('experience' as const),
     title: meta.title || slug,
-    year: meta.year || '',
-    role: meta.role || '',
-    summary: meta.summary || '',
-    tags: toList(meta.tags),
-    link: meta.link || '',
+    org: meta.org || '',
+    kind: meta.kind || '',
+    period: meta.period || '',
+    start: meta.start || '',
+    location: meta.location || '',
+    skills: toList(meta.skills),
     body: resolveImages(dir, body),
   }))
-  .sort((a, b) => b.year.localeCompare(a.year) || a.title.localeCompare(b.title))
+  .sort((a, b) => b.start.localeCompare(a.start))
 
-export const findWork = (slug: string) => works.find((w) => w.slug === slug)
+export const experience = entries.filter((e) => e.type === 'experience')
+export const education = entries.filter((e) => e.type === 'education')
