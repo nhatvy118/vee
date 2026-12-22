@@ -1,4 +1,6 @@
+import Timeline from '../components/Timeline'
 import { profile } from '../content/about'
+import { education, experience } from '../content/experience'
 import { renderMarkdown } from '../lib/markdown'
 
 export default function About() {
@@ -25,6 +27,10 @@ export default function About() {
             </a>
           )}
         </aside>
+      </div>
+      <div className="page--narrow">
+        <Timeline title="Experience" entries={experience} />
+        <Timeline title="Education" entries={education} />
       </div>
     </article>
   )

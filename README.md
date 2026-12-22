@@ -32,8 +32,9 @@ Mỗi mục là một thư mục riêng trong `content/`. Thêm hoặc sửa m�
 
 | Thư mục | Một file = | URL |
 |---|---|---|
-| `about/about.md` | thông tin cá nhân (front matter) + giới thiệu (nội dung) | `/about`, trang chủ, footer |
-| `work/` | một dự án | `/work/<tên-file>` |
+| `about/about.md` | thông tin cá nhân (front matter) + giới thiệu (nội dung) | `/about`, trang chủ |
+| `experience/` | một nơi làm hoặc trường học, hiện dạng timeline | `/about` |
+| `projects/projects.md` | repo GitHub cần ẩn; danh sách dự án lấy trực tiếp từ GitHub | `/projects` |
 | `posts/` | một bài viết | `/blog/<tên-file>` |
 | `memories/` | một kỷ niệm, mỗi ảnh trong file là một ảnh trong album | `/memories` |
 

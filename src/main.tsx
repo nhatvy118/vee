@@ -6,7 +6,7 @@ import './index.css'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import About from './pages/About'
-import WorkList from './pages/WorkList'
+import Projects from './pages/Projects'
 import Memories from './pages/Memories'
 import Blog from './pages/Blog'
 import PostPage from './pages/PostPage'
@@ -19,7 +19,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Home /> },
       { path: '/about', element: <About /> },
-      { path: '/work', element: <WorkList /> },
+      { path: '/projects', element: <Projects /> },
       { path: '/memories', element: <Memories /> },
       { path: '/blog', element: <Blog /> },
       { path: '/blog/:slug', element: <PostPage /> },

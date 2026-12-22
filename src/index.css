@@ -456,6 +456,23 @@ p {
   margin: 0.4rem 0 0;
 }
 
+.project-row h3 a:hover,
+.project-row__meta a:hover {
+  color: var(--accent);
+}
+
+.project-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.project-row__meta:empty {
+  display: none;
+}
+
 .post-row__arrow {
   transition: transform 0.15s;
 }
@@ -690,7 +707,8 @@ p {
     gap: 0.25rem 1rem;
   }
 
-  .post-row time {
+  .post-row time,
+  .project-row__period {
     grid-column: 1 / -1;
   }
 }

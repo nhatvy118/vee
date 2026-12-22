@@ -16,8 +16,3 @@ I’m Nhật Vy, a software engineer. Day to day I design APIs, work with large 
 I believe in small changes, shipped fast and measured for real. I enjoy reading other people’s code, writing short docs and explaining hard problems in plain words.
 
 This site is where I keep my projects, memories and personal writing.
-
-## Journey
-
-- **Now** — Software Engineer at your current company
-- **Before** — Previous role at your previous company

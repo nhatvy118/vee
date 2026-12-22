@@ -4,8 +4,9 @@ Each section is its own folder. Add or edit one Markdown file and the site picks
 
 | Folder | One file = | URL |
 |---|---|---|
-| `about/about.md` | your profile (front matter) and bio (body) | `/about`, home page, footer |
-| `work/` | one project | `/work/<file-name>` |
+| `about/about.md` | your profile (front matter) and bio (body) | `/about`, home page |
+| `experience/` | one job or school, shown as a timeline | `/about` |
+| `projects/projects.md` | which GitHub repositories to hide; projects themselves come live from GitHub | `/projects` |
 | `posts/` | one blog post | `/blog/<file-name>` |
 | `memories/` | one moment, every image in it is a photo | `/memories` |
 

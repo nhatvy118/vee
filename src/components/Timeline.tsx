@@ -1,7 +1,7 @@
-import { education, experience, type Entry } from '../content/work'
+import type { Entry } from '../content/experience'
 import { renderMarkdown } from '../lib/markdown'
 
-function Timeline({ title, entries }: { title: string; entries: Entry[] }) {
+export default function Timeline({ title, entries }: { title: string; entries: Entry[] }) {
   if (entries.length === 0) return null
   return (
     <section className="section">
@@ -26,16 +26,5 @@ function Timeline({ title, entries }: { title: string; entries: Entry[] }) {
         ))}
       </ol>
     </section>
-  )
-}
-
-export default function WorkList() {
-  return (
-    <div className="page page--narrow">
-      <p className="eyebrow">Work</p>
-      <h1>Experience &amp; education</h1>
-      <Timeline title="Experience" entries={experience} />
-      <Timeline title="Education" entries={education} />
-    </div>
   )
 }

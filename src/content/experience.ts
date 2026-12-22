@@ -1,7 +1,7 @@
 import { toDocs, toList } from './frontmatter'
 import { resolveImages } from './media'
 
-// One entry per file: content/work/<slug>.md. `type` puts it under Experience or Education.
+// One entry per file: content/experience/<slug>.md. `type` puts it under Experience or Education.
 // Files starting with "_" are ignored.
 
 export type Entry = {
@@ -17,7 +17,7 @@ export type Entry = {
   body: string
 }
 
-const files = import.meta.glob<string>('/content/work/[!_]*.md', { query: '?raw', import: 'default', eager: true })
+const files = import.meta.glob<string>('/content/experience/[!_]*.md', { query: '?raw', import: 'default', eager: true })
 
 const entries: Entry[] = toDocs(files)
   .map(({ slug, dir, meta, body }) => ({

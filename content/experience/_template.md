@@ -9,7 +9,7 @@ location: Ho Chi Minh City
 skills: Go, PostgreSQL
 ---
 
-Copy this file to `work/<name>.md` (no leading underscore). Set `type: education` for schools.
+Copy this file to `experience/<name>.md` (no leading underscore). Set `type: education` for schools.
 Entries are sorted newest first by `start` (YYYY-MM).
 
 Write what you did here in **Markdown**: a short paragraph or a list of highlights.
