@@ -357,7 +357,7 @@ p {
   overflow: hidden;
   display: grid;
   place-items: center;
-  width: clamp(160px, 22vw, 260px);
+  width: clamp(220px, 30vw, 380px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: linear-gradient(140deg, var(--glow-a), var(--glow-b) 55%, var(--glow-c));
@@ -721,7 +721,7 @@ p {
 
   .hero__avatar {
     order: -1;
-    width: 120px;
+    width: 180px;
     font-size: 2.6rem;
   }
 
