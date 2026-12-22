@@ -2,7 +2,7 @@
 name: Nhật Vy
 fullName: Huỳnh Phan Nhật Vy
 role: Software Engineer
-intro: I build the quiet systems behind products, and I like code that is small, measurable and easy to change. Away from the keyboard I take photos, travel and write down what I learn.
+intro: Graduate of the Advanced Program in Computer Science at HCMUS, class of 2026, GPA 9.27/10. Software engineer with 2 years of experience who enjoys solving hard backend problems, is drawn to finance and banking, and is always ready to learn new technology.
 email: hello@example.com
 skills: Go, TypeScript, React, PostgreSQL, MongoDB, Kubernetes, AWS, OpenTelemetry
 github: https://github.com/nhatvy118

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { profile } from '../content/about'
 
 const nav = [
+  { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/work', label: 'Work' },
   { to: '/memories', label: 'Memories' },
@@ -43,16 +44,13 @@ export default function Layout() {
       <div className="glow" aria-hidden />
       <header className="nav-wrap">
         <nav className={`nav ${open ? 'nav--open' : ''}`}>
-          <Link to="/" className="nav__logo">
-            [vee]
-          </Link>
           <button className="nav__menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Open menu">
             ☰
           </button>
           <ul className="nav__links">
             {nav.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to}>{item.label}</NavLink>
+                <NavLink to={item.to} end>{item.label}</NavLink>
               </li>
             ))}
           </ul>

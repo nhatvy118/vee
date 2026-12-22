@@ -49,16 +49,3 @@ export function MemoryTile({ memory, onOpen }: { memory: Memory; onOpen?: () => 
     </button>
   )
 }
-
-export function SectionHead({ title, to, label }: { title: string; to?: string; label?: string }) {
-  return (
-    <div className="section-head">
-      <h2>{title}</h2>
-      {to && (
-        <Link to={to} className="arrow-link">
-          {label ?? 'View all'} →
-        </Link>
-      )}
-    </div>
-  )
-}
