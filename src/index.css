@@ -160,8 +160,7 @@ p {
 
 /* Navigation */
 .nav-wrap {
-  position: sticky;
-  top: 1rem;
+  position: relative;
   z-index: 10;
   padding-inline: 1.25rem;
 }
