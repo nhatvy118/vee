@@ -21,6 +21,7 @@ export const profile = {
   intro: meta.intro || '',
   email: meta.email || '',
   cv: resolveMedia(dir, meta.cv || ''),
+  avatar: resolveMedia(dir, meta.avatar || ''),
   skills: toList(meta.skills),
   socials: Object.entries(socialLabels)
     .filter(([key]) => meta[key])

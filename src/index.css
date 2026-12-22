@@ -53,6 +53,12 @@
   outline-offset: 3px;
 }
 
+.hero__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -348,6 +354,7 @@ p {
 }
 
 .hero__avatar {
+  overflow: hidden;
   display: grid;
   place-items: center;
   width: clamp(160px, 22vw, 260px);

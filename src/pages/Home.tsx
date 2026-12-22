@@ -29,8 +29,12 @@ export default function Home() {
             )}
           </div>
         </div>
-        <div className="hero__avatar" aria-hidden>
-          <span>{profile.name.split(' ').map((w) => w[0]).join('')}</span>
+        <div className="hero__avatar">
+          {profile.avatar ? (
+            <img src={profile.avatar} alt={profile.fullName} />
+          ) : (
+            <span aria-hidden>{profile.name.split(' ').map((w) => w[0]).join('')}</span>
+          )}
         </div>
       </section>
 

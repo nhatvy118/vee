@@ -8,6 +8,7 @@ skills: Go, TypeScript, React, PostgreSQL, MongoDB, Kubernetes, AWS, OpenTelemet
 github: https://github.com/nhatvy118
 linkedin: https://www.linkedin.com/
 cv:
+avatar: ./avatar.jpg
 ---
 
 I’m Nhật Vy, a software engineer. Day to day I design APIs, work with large datasets and keep systems steady as usage grows.
