@@ -4,9 +4,9 @@ export default function NotFound() {
   return (
     <div className="page page--narrow">
       <p className="eyebrow">404</p>
-      <h1>Không tìm thấy trang này</h1>
+      <h1>Page not found</h1>
       <Link to="/" className="btn btn--dark">
-        Về trang chủ
+        Back home
       </Link>
     </div>
   )

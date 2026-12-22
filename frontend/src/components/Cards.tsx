@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import type { Work } from '../content/profile'
-import type { Memory, PostSummary } from '../lib/api'
-import { imageUrl } from '../lib/api'
+import type { Work } from '../content/work'
+import type { Memory } from '../content/memories'
+import type { Post } from '../content/posts'
 import { formatDate } from '../lib/format'
 
 export function WorkCard({ work }: { work: Work }) {
@@ -20,15 +20,15 @@ export function WorkCard({ work }: { work: Work }) {
           </span>
         ))}
       </div>
-      <span className="arrow-link">Xem dự án →</span>
+      <span className="arrow-link">View project →</span>
     </Link>
   )
 }
 
-export function PostRow({ post }: { post: PostSummary }) {
+export function PostRow({ post }: { post: Post }) {
   return (
     <Link to={`/blog/${post.slug}`} className="post-row">
-      <time className="muted">{formatDate(post.publishedAt)}</time>
+      <time className="muted">{formatDate(post.date)}</time>
       <div>
         <h3>{post.title}</h3>
         {post.summary && <p className="muted">{post.summary}</p>}
@@ -41,7 +41,7 @@ export function PostRow({ post }: { post: PostSummary }) {
 export function MemoryTile({ memory, onOpen }: { memory: Memory; onOpen?: () => void }) {
   return (
     <button className="memory" onClick={onOpen}>
-      <img src={imageUrl(memory.image)} alt={memory.caption || `Kỷ niệm ${memory.takenOn}`} loading="lazy" />
+      <img src={memory.src} alt={memory.caption || `Memory from ${memory.takenOn}`} loading="lazy" />
       <span className="memory__caption">
         {memory.caption && <strong>{memory.caption}</strong>}
         <span>{formatDate(memory.takenOn)}</span>
@@ -56,7 +56,7 @@ export function SectionHead({ title, to, label }: { title: string; to?: string; 
       <h2>{title}</h2>
       {to && (
         <Link to={to} className="arrow-link">
-          {label ?? 'Xem tất cả'} →
+          {label ?? 'View all'} →
         </Link>
       )}
     </div>

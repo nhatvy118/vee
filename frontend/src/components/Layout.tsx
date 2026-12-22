@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { profile } from '../content/profile'
+import { profile } from '../content/about'
 
 const nav = [
-  { to: '/about', label: 'Giới thiệu' },
-  { to: '/work', label: 'Dự án' },
-  { to: '/memories', label: 'Kỷ niệm' },
-  { to: '/blog', label: 'Bài viết' },
+  { to: '/about', label: 'About' },
+  { to: '/work', label: 'Work' },
+  { to: '/memories', label: 'Memories' },
+  { to: '/blog', label: 'Writing' },
 ]
 
 const year = new Date().getFullYear()
@@ -21,7 +21,7 @@ function ThemeToggle() {
   }, [theme])
   const next = theme === 'dark' ? 'light' : 'dark'
   return (
-    <button className="theme-toggle" onClick={() => setTheme(next)} aria-label={`Chuyển sang giao diện ${next === 'dark' ? 'tối' : 'sáng'}`}>
+    <button className="theme-toggle" onClick={() => setTheme(next)} aria-label={`Switch to ${next} theme`}>
       <span className="theme-toggle__knob" />
     </button>
   )
@@ -46,7 +46,7 @@ export default function Layout() {
           <Link to="/" className="nav__logo">
             [vee]
           </Link>
-          <button className="nav__menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Mở menu">
+          <button className="nav__menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Open menu">
             ☰
           </button>
           <ul className="nav__links">
@@ -69,11 +69,11 @@ export default function Layout() {
       <footer className="footer container">
         <div>
           <p className="footer__name">{profile.fullName}</p>
-          <p className="muted">© {year} · Viết và xây bằng tay.</p>
+          <p className="muted">© {year} · Written and built by hand.</p>
         </div>
         <div className="footer__cols">
           <div>
-            <p className="eyebrow">Liên kết</p>
+            <p className="eyebrow">Links</p>
             {nav.map((item) => (
               <Link key={item.to} to={item.to}>
                 {item.label}
@@ -81,13 +81,13 @@ export default function Layout() {
             ))}
           </div>
           <div>
-            <p className="eyebrow">Mạng xã hội</p>
+            <p className="eyebrow">Social</p>
             {profile.socials.map((s) => (
               <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
                 {s.label}
               </a>
             ))}
-            <a href={`mailto:${profile.email}`}>Email</a>
+            {profile.email && <a href={`mailto:${profile.email}`}>Email</a>}
           </div>
         </div>
       </footer>

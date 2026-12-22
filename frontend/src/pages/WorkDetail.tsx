@@ -1,40 +1,37 @@
 import { Link, useParams } from 'react-router-dom'
-import { works } from '../content/profile'
+import { findWork } from '../content/work'
+import { renderMarkdown } from '../lib/markdown'
 import NotFound from './NotFound'
 
 export default function WorkDetail() {
   const { slug } = useParams()
-  const work = works.find((w) => w.slug === slug)
+  const work = findWork(slug ?? '')
   if (!work) return <NotFound />
 
   return (
     <article className="page page--narrow">
       <Link to="/work" className="back">
-        ← Dự án
+        ← Work
       </Link>
       <h1>{work.title}</h1>
       <dl className="facts">
         <div>
-          <dt>Năm</dt>
+          <dt>Year</dt>
           <dd>{work.year}</dd>
         </div>
         <div>
-          <dt>Vai trò</dt>
+          <dt>Role</dt>
           <dd>{work.role}</dd>
         </div>
         <div>
-          <dt>Công nghệ</dt>
+          <dt>Stack</dt>
           <dd>{work.tags.join(', ')}</dd>
         </div>
       </dl>
-      <div className="prose">
-        {work.body.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
+      <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(work.body) }} />
       {work.link && (
         <a href={work.link} className="btn btn--dark" target="_blank" rel="noreferrer">
-          Mở dự án ↗
+          Visit project ↗
         </a>
       )}
     </article>

@@ -1,59 +1,41 @@
 # vee
 
-Trang cá nhân của Nhật Vy: giới thiệu, dự án, kỷ niệm (ảnh) và bài viết.
-
-| Thư mục | Vai trò |
-|---|---|
-| `frontend/` | Vite + React + TypeScript. Nội dung tĩnh (giới thiệu, kỹ năng, hành trình, dự án) nằm ở `src/content/profile.ts`. |
-| `backend/` | Server Go (thư viện chuẩn) + SQLite. Lưu bài viết, kỷ niệm và ảnh tải lên. |
+Trang cá nhân tĩnh của Nhật Vy: giới thiệu, dự án, kỷ niệm (ảnh) và bài viết. Không có server, không có database: mọi nội dung là file trong repo, build ra HTML/JS tĩnh.
 
 ```
-Trình duyệt ──► frontend (React) ──/api, /uploads──► backend (Go) ──► SQLite (data/vee.db)
-                                                              └──► ảnh (data/uploads/)
+frontend/content/*.md ──build──► file tĩnh (React) ──► Trình duyệt
+                                         └── ảnh: cạnh file .md hoặc URL storage
 ```
 
 ## Chạy ở máy
 
 ```sh
-# backend: cổng 8080, dữ liệu trong backend/data
-cd backend
-ADMIN_TOKEN='một-chuỗi-bí-mật-dài-ít-nhất-16-ký-tự' go run .
-
-# frontend: cổng 5173, tự proxy /api và /uploads sang backend
 cd frontend
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-Mở http://localhost:5173/admin, nhập `ADMIN_TOKEN` để đăng bài và tải ảnh. Khoá chỉ lưu trên trình duyệt đó; backend kiểm tra khoá ở mọi thao tác ghi.
+## Sửa nội dung
 
-## Biến môi trường backend
+Mỗi mục là một thư mục riêng trong `frontend/content/`. Thêm hoặc sửa một file `.md` là xong; file bắt đầu bằng `_` là mẫu, không lên web.
 
-| Biến | Mặc định | Ý nghĩa |
+| Thư mục | Một file = | URL |
 |---|---|---|
-| `ADMIN_TOKEN` | (bắt buộc, ≥ 16 ký tự) | Khoá cho các thao tác ghi |
-| `ADDR` | `:8080` | Địa chỉ lắng nghe |
-| `DATA_DIR` | `./data` | Nơi chứa `vee.db` và `uploads/` |
+| `about/about.md` | thông tin cá nhân (front matter) + giới thiệu (nội dung) | `/about`, trang chủ, footer |
+| `work/` | một dự án | `/work/<tên-file>` |
+| `posts/` | một bài viết | `/blog/<tên-file>` |
+| `memories/` | một kỷ niệm, mỗi ảnh trong file là một ảnh trong album | `/memories` |
 
-## API
+Ảnh đặt cạnh file `.md` (`![chú thích](./anh.jpg)`) hoặc lấy từ storage bằng URL đầy đủ.
 
-| Method | Đường dẫn | Ghi chú |
-|---|---|---|
-| GET | `/api/posts?limit=&cursor=` | Danh sách bài (không kèm nội dung), phân trang |
-| GET | `/api/posts/{slug}` | Một bài, nội dung Markdown |
-| POST / PUT / DELETE | `/api/posts`, `/api/posts/{slug}` | Cần admin |
-| GET | `/api/memories?limit=&cursor=` | Ảnh xếp theo ngày chụp, mới nhất trước |
-| POST | `/api/memories` | Cần admin; multipart `image`, `caption`, `takenOn` (YYYY-MM-DD); JPEG/PNG/WebP/GIF ≤ 10 MB |
-| DELETE | `/api/memories/{id}` | Cần admin; xoá cả file ảnh |
-| GET | `/uploads/{file}` | Ảnh đã tải lên |
-
-## Kiểm tra
+## Kiểm tra và build
 
 ```sh
-cd backend && go vet ./... && go test ./...
-cd frontend && npm run lint && npm run build
+cd frontend
+npm run lint
+npm run build      # ra frontend/dist
 ```
 
-## Triển khai
+## Deploy
 
-Build frontend (`npm run build` → `frontend/dist`), chạy backend, rồi đặt một reverse proxy (Caddy/Nginx) phục vụ `dist/` và chuyển `/api`, `/uploads` sang backend. Sao lưu thư mục `DATA_DIR` vì đó là toàn bộ dữ liệu.
+`frontend/dist` là site tĩnh, host miễn phí được trên Vercel, Netlify hoặc Cloudflare Pages (root directory `frontend`, build `npm run build`, output `dist`). Site dùng client-side routing nên cần rewrite mọi đường dẫn về `/index.html` để mở thẳng `/blog/<slug>` không bị 404.

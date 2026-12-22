@@ -10,8 +10,6 @@ import WorkDetail from './pages/WorkDetail'
 import Memories from './pages/Memories'
 import Blog from './pages/Blog'
 import PostPage from './pages/PostPage'
-import PostEditor from './pages/PostEditor'
-import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
 const router = createBrowserRouter([
@@ -24,10 +22,7 @@ const router = createBrowserRouter([
       { path: '/work/:slug', element: <WorkDetail /> },
       { path: '/memories', element: <Memories /> },
       { path: '/blog', element: <Blog /> },
-      { path: '/blog/new', element: <PostEditor /> },
       { path: '/blog/:slug', element: <PostPage /> },
-      { path: '/blog/:slug/edit', element: <PostEditor /> },
-      { path: '/admin', element: <Admin /> },
       { path: '*', element: <NotFound /> },
     ],
   },

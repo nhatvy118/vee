@@ -1,11 +1,11 @@
 import { WorkCard } from '../components/Cards'
-import { works } from '../content/profile'
+import { works } from '../content/work'
 
 export default function WorkList() {
   return (
     <div className="page">
-      <p className="eyebrow">Dự án</p>
-      <h1>Những thứ mình đã làm</h1>
+      <p className="eyebrow">Work</p>
+      <h1>Things I’ve built</h1>
       <div className="grid grid--2">
         {works.map((w) => (
           <WorkCard key={w.slug} work={w} />

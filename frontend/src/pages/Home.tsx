@@ -1,32 +1,32 @@
 import { Link } from 'react-router-dom'
 import { MemoryTile, PostRow, SectionHead, WorkCard } from '../components/Cards'
-import { profile, works } from '../content/profile'
-import { api } from '../lib/api'
-import { usePaged } from '../lib/usePaged'
+import { profile } from '../content/about'
+import { works } from '../content/work'
+import { memories } from '../content/memories'
+import { posts } from '../content/posts'
 
-const latestPosts = () => api.listPosts(null, 3)
-const latestMemories = () => api.listMemories(null, 6)
+const latestPosts = posts.slice(0, 3)
+const latestMemories = memories.slice(0, 6)
 
 export default function Home() {
-  const posts = usePaged(latestPosts)
-  const memories = usePaged(latestMemories)
-
   return (
     <>
       <section className="hero">
         <div className="hero__text">
           <p className="eyebrow">{profile.role}</p>
           <h1>
-            <span className="muted-strong">Mình là</span> {profile.name}
+            <span className="muted-strong">Hi, I’m</span> {profile.name}
           </h1>
           <p className="lead">{profile.intro}</p>
           <div className="actions">
             <Link to="/work" className="btn btn--dark">
-              Xem dự án
+              View work
             </Link>
-            <a href={`mailto:${profile.email}`} className="btn btn--light">
-              Liên hệ
-            </a>
+            {profile.email && (
+              <a href={`mailto:${profile.email}`} className="btn btn--light">
+                Get in touch
+              </a>
+            )}
           </div>
         </div>
         <div className="hero__avatar" aria-hidden>
@@ -35,7 +35,7 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <SectionHead title="Dự án chọn lọc" to="/work" />
+        <SectionHead title="Selected work" to="/work" />
         <div className="grid grid--2">
           {works.slice(0, 4).map((w) => (
             <WorkCard key={w.slug} work={w} />
@@ -44,28 +44,28 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <SectionHead title="Bài viết mới" to="/blog" />
-        {posts.items.length > 0 ? (
+        <SectionHead title="Latest writing" to="/blog" />
+        {latestPosts.length > 0 ? (
           <div className="post-list">
-            {posts.items.map((p) => (
-              <PostRow key={p.id} post={p} />
+            {latestPosts.map((p) => (
+              <PostRow key={p.slug} post={p} />
             ))}
           </div>
         ) : (
-          !posts.loading && <p className="muted">{posts.error ? 'Chưa tải được bài viết.' : 'Bài viết đầu tiên sắp lên.'}</p>
+          <p className="muted">First post coming soon.</p>
         )}
       </section>
 
       <section className="section">
-        <SectionHead title="Kỷ niệm" to="/memories" label="Xem album" />
-        {memories.items.length > 0 ? (
+        <SectionHead title="Memories" to="/memories" label="View album" />
+        {latestMemories.length > 0 ? (
           <div className="memory-grid memory-grid--preview">
-            {memories.items.map((m) => (
-              <MemoryTile key={m.id} memory={m} />
+            {latestMemories.map((m) => (
+              <MemoryTile key={m.key} memory={m} />
             ))}
           </div>
         ) : (
-          !memories.loading && <p className="muted">{memories.error ? 'Chưa tải được ảnh.' : 'Album đang trống.'}</p>
+          <p className="muted">The album is empty.</p>
         )}
       </section>
     </>

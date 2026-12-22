@@ -1,6 +1,4 @@
-import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 
-export function renderMarkdown(source: string): string {
-  return DOMPurify.sanitize(marked.parse(source, { async: false }))
-}
+// Posts come from Markdown files in this repo, so their HTML is trusted.
+export const renderMarkdown = (source: string) => marked.parse(source, { async: false })

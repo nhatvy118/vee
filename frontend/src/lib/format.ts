@@ -1,4 +1,4 @@
-// Biến tiêu đề tiếng Việt thành slug ASCII: "Chuyến đi Đà Lạt" -> "chuyen-di-da-lat".
+// Turns a title (Vietnamese diacritics included) into an ASCII slug: "Chuyến đi Đà Lạt" -> "chuyen-di-da-lat".
 export function slugify(text: string): string {
   return text
     .normalize('NFD')
@@ -9,7 +9,7 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' })
+const dateFormat = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export const formatDate = (value: string) => dateFormat.format(new Date(value))
 

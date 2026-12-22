@@ -1,12 +1,8 @@
 {
   "scripts": {
-    "api": {
-      "type": "service",
-      "command": "cd backend && set -a && . ./.env && set +a && ADDR=127.0.0.1:$PASEO_PORT go run ."
-    },
     "web": {
       "type": "service",
-      "command": "cd frontend && VEE_BACKEND=http://127.0.0.1:$PASEO_SERVICE_API_PORT npx vite --host 127.0.0.1 --port $PASEO_PORT --strictPort"
+      "command": "cd frontend && npx vite --host 127.0.0.1 --port $PASEO_PORT --strictPort"
     }
   }
 }

@@ -1,6 +1,4 @@
-backend/data/
-backend/vee-server
 frontend/node_modules/
 frontend/dist/
 .env
-backend/.env
+.env.local
