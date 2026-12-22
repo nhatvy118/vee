@@ -3,21 +3,32 @@
 Trang cá nhân tĩnh của Nhật Vy: giới thiệu, dự án, kỷ niệm (ảnh) và bài viết. Không có server, không có database: mọi nội dung là file trong repo, build ra HTML/JS tĩnh.
 
 ```
-frontend/content/*.md ──build──► file tĩnh (React) ──► Trình duyệt
+content/*.md ──build──► file tĩnh (React) ──► Trình duyệt
                                          └── ảnh: cạnh file .md hoặc URL storage
 ```
 
 ## Chạy ở máy
 
 ```sh
-cd frontend
 npm install
 npm run dev        # http://localhost:5173
 ```
 
+## Cấu trúc
+
+```
+content/          nội dung, mỗi mục một thư mục (xem bảng dưới)
+src/
+├── content/      đọc file .md trong content/ thành dữ liệu
+├── components/   Layout, thẻ dự án/bài viết/ảnh
+├── pages/        mỗi trang một file
+└── lib/          định dạng ngày, render Markdown
+public/           file tĩnh (favicon)
+```
+
 ## Sửa nội dung
 
-Mỗi mục là một thư mục riêng trong `frontend/content/`. Thêm hoặc sửa một file `.md` là xong; file bắt đầu bằng `_` là mẫu, không lên web.
+Mỗi mục là một thư mục riêng trong `content/`. Thêm hoặc sửa một file `.md` là xong; file bắt đầu bằng `_` là mẫu, không lên web.
 
 | Thư mục | Một file = | URL |
 |---|---|---|
@@ -31,11 +42,10 @@ Mỗi mục là một thư mục riêng trong `frontend/content/`. Thêm hoặc 
 ## Kiểm tra và build
 
 ```sh
-cd frontend
 npm run lint
-npm run build      # ra frontend/dist
+npm run build      # ra dist/
 ```
 
 ## Deploy
 
-`frontend/dist` là site tĩnh, host miễn phí được trên Vercel, Netlify hoặc Cloudflare Pages (root directory `frontend`, build `npm run build`, output `dist`). Site dùng client-side routing nên cần rewrite mọi đường dẫn về `/index.html` để mở thẳng `/blog/<slug>` không bị 404.
+`dist/` là site tĩnh, host miễn phí được trên Vercel, Netlify hoặc Cloudflare Pages (build `npm run build`, output `dist`). Site dùng client-side routing nên cần rewrite mọi đường dẫn về `/index.html` để mở thẳng `/blog/<slug>` không bị 404.

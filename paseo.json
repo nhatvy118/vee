@@ -2,7 +2,7 @@
   "scripts": {
     "web": {
       "type": "service",
-      "command": "cd frontend && npx vite --host 127.0.0.1 --port $PASEO_PORT --strictPort"
+      "command": "npx vite --host 127.0.0.1 --port $PASEO_PORT --strictPort"
     }
   }
 }
