@@ -149,6 +149,7 @@ p {
   position: relative;
   z-index: 10;
   padding-inline: 1.25rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .nav {
@@ -156,12 +157,8 @@ p {
   align-items: center;
   gap: 2rem;
   max-width: var(--max);
-  margin: 1rem auto 0;
-  padding: 0.6rem 0.75rem 0.6rem 1.4rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  backdrop-filter: blur(14px);
+  margin: 0 auto;
+  padding: 1.1rem 0;
 }
 
 .nav__links {
@@ -647,7 +644,6 @@ p {
   .nav {
     flex-wrap: wrap;
     gap: 0.5rem;
-    border-radius: 24px;
   }
 
   .nav__menu {
