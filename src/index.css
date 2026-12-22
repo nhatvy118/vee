@@ -364,14 +364,14 @@ p {
   position: absolute;
   top: 0.5rem;
   bottom: 0.5rem;
-  left: 5px;
+  left: 21px;
   width: 2px;
   background: var(--line);
 }
 
 .timeline__item {
   position: relative;
-  padding: 0 0 2.5rem 2.25rem;
+  padding: 0 0 2.5rem 4rem;
 }
 
 .timeline__item:last-child {
@@ -382,7 +382,7 @@ p {
   content: '';
   position: absolute;
   top: 0.4rem;
-  left: 0;
+  left: 16px;
   width: 12px;
   height: 12px;
   border: 2px solid var(--accent);
@@ -392,6 +392,35 @@ p {
 
 .timeline__item:first-child::before {
   background: var(--accent);
+}
+
+.timeline__item--logo::before {
+  display: none;
+}
+
+.timeline__logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.timeline__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.timeline__item h3 a:hover,
+.timeline__org a:hover {
+  color: var(--accent);
 }
 
 .timeline__item h3 {
@@ -436,6 +465,63 @@ p {
   border-radius: 999px;
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* GitHub activity */
+.contrib {
+  --cell: 11px;
+  margin: 2.5rem 0 3rem;
+}
+
+.contrib__total {
+  margin: 0 0 1rem;
+  font-weight: 500;
+}
+
+.contrib__total a:hover {
+  color: var(--accent);
+}
+
+.contrib__scroll {
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.contrib__grid {
+  display: grid;
+  grid-template-rows: auto repeat(7, var(--cell));
+  gap: 3px;
+  width: max-content;
+}
+
+.contrib__month {
+  grid-row: 1;
+  padding-bottom: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.contrib__cell {
+  display: inline-block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  background: var(--surface-2);
+}
+
+.contrib__cell--1 { background: color-mix(in srgb, var(--accent) 30%, var(--surface-2)); }
+.contrib__cell--2 { background: color-mix(in srgb, var(--accent) 55%, var(--surface-2)); }
+.contrib__cell--3 { background: color-mix(in srgb, var(--accent) 78%, var(--surface-2)); }
+.contrib__cell--4 { background: var(--accent); }
+
+.contrib__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
 }
 
 /* Posts */

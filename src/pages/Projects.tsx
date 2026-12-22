@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ContributionGraph from '../components/ContributionGraph'
 import { githubUser, loadProjects, type Project } from '../content/projects'
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; projects: Project[] }
@@ -19,6 +20,8 @@ export default function Projects() {
     <div className="page">
       <p className="eyebrow">Projects</p>
       <h1>Things I&apos;ve built</h1>
+
+      <ContributionGraph />
 
       {state.status === 'loading' && <p className="muted">Loading projects from GitHub…</p>}
 

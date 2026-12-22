@@ -11,6 +11,7 @@ const socialLabels: Record<string, string> = {
   x: 'X',
   instagram: 'Instagram',
   facebook: 'Facebook',
+  threads: 'Threads',
   website: 'Website',
 }
 
@@ -23,6 +24,7 @@ export const profile = {
   cv: resolveMedia(dir, meta.cv || ''),
   avatar: resolveMedia(dir, meta.avatar || ''),
   skills: toList(meta.skills),
+  languages: toList(meta.languages),
   socials: Object.entries(socialLabels)
     .filter(([key]) => meta[key])
     .map(([key, label]) => ({ label, href: meta[key] })),
