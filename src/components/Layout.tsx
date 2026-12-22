@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { profile } from '../content/about'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const nav = [
   { to: '/', label: 'Home' },
@@ -8,9 +7,8 @@ const nav = [
   { to: '/work', label: 'Work' },
   { to: '/memories', label: 'Memories' },
   { to: '/blog', label: 'Writing' },
+  { to: '/contact', label: 'Contact' },
 ]
-
-const year = new Date().getFullYear()
 
 type Theme = 'light' | 'dark'
 
@@ -63,32 +61,6 @@ export default function Layout() {
       <main className="container">
         <Outlet />
       </main>
-
-      <footer className="footer container">
-        <div>
-          <p className="footer__name">{profile.fullName}</p>
-          <p className="muted">© {year} · Written and built by hand.</p>
-        </div>
-        <div className="footer__cols">
-          <div>
-            <p className="eyebrow">Links</p>
-            {nav.map((item) => (
-              <Link key={item.to} to={item.to}>
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <p className="eyebrow">Social</p>
-            {profile.socials.map((s) => (
-              <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
-                {s.label}
-              </a>
-            ))}
-            {profile.email && <a href={`mailto:${profile.email}`}>Email</a>}
-          </div>
-        </div>
-      </footer>
     </>
   )
 }

@@ -14,11 +14,9 @@ export default function Home() {
           <Link to="/work" className="btn btn--dark">
             View work
           </Link>
-          {profile.email && (
-            <a href={`mailto:${profile.email}`} className="btn btn--light">
-              Get in touch
-            </a>
-          )}
+          <Link to="/contact" className="btn btn--light">
+            Get in touch
+          </Link>
         </div>
       </div>
       <div className="hero__avatar">
