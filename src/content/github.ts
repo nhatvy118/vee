@@ -12,12 +12,12 @@ export const githubUser = /github\.com\/([^/?#]+)/.exec(profile.socials.find((s)
 
 export const languageColor = (color: string) => color || '#9c9890'
 
-// Top languages by bytes of code across public repositories. Languages past the top six or
+// Top languages by commits across public repositories. Languages past the top six or
 // under 1% are grouped as "Other", shown only when it reaches 1% itself.
 export function toShares(languages: GithubPayload['languages'], top = 6): Share[] {
-  const total = languages.reduce((a, l) => a + l.bytes, 0)
+  const total = languages.reduce((a, l) => a + l.commits, 0)
   if (total === 0) return []
-  const all = languages.map((l) => ({ name: l.name, percent: (l.bytes / total) * 100, color: languageColor(l.color) }))
+  const all = languages.map((l) => ({ name: l.name, percent: (l.commits / total) * 100, color: languageColor(l.color) }))
   const shown = all.slice(0, top).filter((s) => s.percent >= 1)
   const rest = 100 - shown.reduce((a, s) => a + s.percent, 0)
   return rest >= 1 ? [...shown, { name: 'Other', percent: rest, color: languageColor('') }] : shown

@@ -20,5 +20,5 @@ export type GithubPayload = {
   years: { year: number; total: number }[]
   topRepos: (Pick<Repo, 'name' | 'url' | 'language' | 'color'> & { commits: number })[]
   pinned: Repo[]
-  languages: { name: string; color: string; bytes: number }[]
+  languages: { name: string; color: string; commits: number }[]
 }

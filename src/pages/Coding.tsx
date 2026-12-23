@@ -15,16 +15,29 @@ function useLoad<T>(load: (() => Promise<T>) | null): T | null {
 const dayFormat = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })
 const plural = (n: number, word: string) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Figure({ value, label }: { value: string; label: string }) {
   return (
-    <div className="stat">
-      <span className="stat__value">{value}</span>
-      <span className="stat__label">{label}</span>
+    <div className="figure">
+      <span className="figure__value">{value}</span>
+      <span className="figure__label">{label}</span>
     </div>
   )
 }
 
-// "312 commits · 8 pull requests · 3 reviews", leaving out the kinds with none.
+// One editorial row: title and note on the left, the content on the right.
+function Section({ title, note, children }: { title: string; note?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="coding-section" aria-label={title}>
+      <header className="coding-section__head">
+        <h2>{title}</h2>
+        {note && <div className="muted">{note}</div>}
+      </header>
+      <div className="coding-section__body">{children}</div>
+    </section>
+  )
+}
+
+// "312 commits", "8 pull requests"…, leaving out the kinds with none.
 function Breakdown({ totals }: { totals: Github['totals'] }) {
   const parts = [
     plural(totals.commits, 'commit'),
@@ -34,19 +47,27 @@ function Breakdown({ totals }: { totals: Github['totals'] }) {
     plural(totals.repositories, 'new repo'),
     `${totals.private.toLocaleString('en-US')} in private repos`,
   ].filter((p) => !p.startsWith('0 '))
-  return <p className="muted coding-breakdown">{parts.join(' · ')}</p>
+  return (
+    <ul className="coding-breakdown">
+      {parts.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  )
 }
 
 function Pinned({ repos }: { repos: Github['pinned'] }) {
   return (
-    <section className="coding-block" aria-label="Pinned repositories">
-      <h2>Featured work</h2>
-      <div className="repo-grid">
-        {repos.map((r) => (
-          <a key={r.name} className="repo-card" href={r.homepage || r.url} target="_blank" rel="noreferrer">
-            <h3>{r.name}</h3>
-            {r.description && <p className="muted">{r.description}</p>}
-            <p className="repo-card__meta">
+    <ol className="repo-list">
+      {repos.map((r, i) => (
+        <li key={r.name}>
+          <a className="repo-row" href={r.homepage || r.url} target="_blank" rel="noreferrer">
+            <span className="repo-row__index">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <span className="repo-row__name">{r.name}</span>
+              {r.description && <span className="repo-row__desc muted">{r.description}</span>}
+            </span>
+            <span className="repo-row__meta muted">
               {r.language && (
                 <span>
                   <span className="lang-dot" style={{ background: r.color || undefined }} />
@@ -54,63 +75,54 @@ function Pinned({ repos }: { repos: Github['pinned'] }) {
                 </span>
               )}
               {r.stars > 0 && <span>★ {r.stars}</span>}
-            </p>
+              <svg className="repo-row__arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+                <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            </span>
           </a>
-        ))}
-      </div>
-    </section>
+        </li>
+      ))}
+    </ol>
   )
 }
 
 // A labelled horizontal bar per row, scaled to the largest value.
-function BarList({ title, note, rows }: { title: string; note: string; rows: { key: string; label: React.ReactNode; value: number; text: string }[] }) {
+function BarList({ rows }: { rows: { key: string; label: React.ReactNode; value: number; text: string }[] }) {
   const max = Math.max(...rows.map((r) => r.value), 1)
   return (
-    <section className="coding-block" aria-label={title}>
-      <h2>{title}</h2>
-      <p className="muted">{note}</p>
-      <ul className="bar-list">
-        {rows.map((r) => (
-          <li key={r.key}>
-            <span className="bar-list__label">{r.label}</span>
-            <span className="bar-list__track">
-              <span style={{ width: `${(r.value / max) * 100}%` }} />
-            </span>
-            <span className="bar-list__value">{r.text}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="bar-list">
+      {rows.map((r) => (
+        <li key={r.key}>
+          <span className="bar-list__label">{r.label}</span>
+          <span className="bar-list__track">
+            <span style={{ width: `${(r.value / max) * 100}%` }} />
+          </span>
+          <span className="bar-list__value">{r.text}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
 function ActivityBars({ activity }: { activity: Activity }) {
   const max = Math.max(...activity.days.map((d) => d.seconds), 1)
   return (
-    <section className="coding-block" aria-label="Daily coding time">
-      <h2>Time in the editor</h2>
-      <p className="muted">
-        {formatDuration(activity.totalSeconds)} over the last {plural(activity.days.length, 'day')}, tracked by WakaTime.
-      </p>
-      <div className="bars">
-        {activity.days.map((d) => (
-          <span
-            key={d.date}
-            className="bars__bar"
-            style={{ height: `${Math.max((d.seconds / max) * 100, 2)}%` }}
-            title={`${formatDuration(d.seconds)} on ${dayFormat.format(new Date(`${d.date}T00:00:00Z`))}`}
-          />
-        ))}
-      </div>
-    </section>
+    <div className="bars">
+      {activity.days.map((d) => (
+        <span
+          key={d.date}
+          className="bars__bar"
+          style={{ height: `${Math.max((d.seconds / max) * 100, 2)}%` }}
+          title={`${formatDuration(d.seconds)} on ${dayFormat.format(new Date(`${d.date}T00:00:00Z`))}`}
+        />
+      ))}
+    </div>
   )
 }
 
-function Languages({ shares, source }: { shares: Share[]; source: string }) {
+function Languages({ shares }: { shares: Share[] }) {
   return (
-    <section className="coding-block" aria-label="Languages">
-      <h2>Languages</h2>
-      <p className="muted">{source}</p>
+    <>
       <div className="lang-bar" aria-hidden>
         {shares.map((s) => (
           <span key={s.name} style={{ width: `${s.percent}%`, background: s.color }} />
@@ -124,7 +136,7 @@ function Languages({ shares, source }: { shares: Share[]; source: string }) {
           </li>
         ))}
       </ul>
-    </section>
+    </>
   )
 }
 
@@ -136,7 +148,7 @@ export default function Coding() {
   const languages = wakaLanguages?.length
     ? { shares: wakaLanguages, source: 'Share of coding time, from WakaTime.' }
     : github?.languages.length
-      ? { shares: github.languages, source: 'Share of code across my public repositories on GitHub.' }
+      ? { shares: github.languages, source: `Share of my public GitHub commits since ${github.since}, by each repository’s main language.` }
       : null
   const allTime = github?.years.reduce((a, y) => a + y.total, 0) ?? 0
 
@@ -145,24 +157,27 @@ export default function Coding() {
       <p className="eyebrow">Coding</p>
       <h1>How I code</h1>
 
-      <div className="stats">
-        {activity && <Stat value={formatDuration(activity.totalSeconds)} label={`coded in the last ${plural(activity.days.length, 'day')}`} />}
-        {github && <Stat value={plural(github.calendar.streak.current, 'day')} label="current streak" />}
-        {github && <Stat value={plural(github.calendar.streak.longest, 'day')} label="longest streak in the last year" />}
-        {github && <Stat value={allTime.toLocaleString('en-US')} label={`contributions since ${github.since}`} />}
-        {github && <Stat value={String(github.publicRepos)} label="public repositories" />}
+      <div className="figures">
+        {activity && <Figure value={formatDuration(activity.totalSeconds)} label={`coded in the last ${plural(activity.days.length, 'day')}`} />}
+        {github && <Figure value={plural(github.calendar.streak.current, 'day')} label="current streak" />}
+        {github && <Figure value={plural(github.calendar.streak.longest, 'day')} label="longest streak this year" />}
+        {github && <Figure value={allTime.toLocaleString('en-US')} label={`contributions since ${github.since}`} />}
+        {github && <Figure value={String(github.publicRepos)} label="public repositories" />}
       </div>
 
       {github && (
         <>
-          <ContributionGraph calendar={github.calendar} />
-          <Breakdown totals={github.totals} />
-          {github.pinned.length > 0 && <Pinned repos={github.pinned} />}
-          <div className="coding-columns">
-            {github.topRepos.length > 0 && (
+          <Section title="Activity" note={<Breakdown totals={github.totals} />}>
+            <ContributionGraph calendar={github.calendar} />
+          </Section>
+          {github.pinned.length > 0 && (
+            <Section title="Featured work" note="Projects I picked to show on GitHub.">
+              <Pinned repos={github.pinned} />
+            </Section>
+          )}
+          {github.topRepos.length > 0 && (
+            <Section title="Most active" note="Repositories I committed to most in the last year.">
               <BarList
-                title="Most active"
-                note="Repositories I committed to most in the last year."
                 rows={github.topRepos.map((r) => ({
                   key: r.name,
                   label: (
@@ -174,18 +189,24 @@ export default function Coding() {
                   text: plural(r.commits, 'commit'),
                 }))}
               />
-            )}
-            <BarList
-              title="Year by year"
-              note="Contributions per calendar year."
-              rows={[...github.years].reverse().map((y) => ({ key: String(y.year), label: y.year, value: y.total, text: y.total.toLocaleString('en-US') }))}
-            />
-          </div>
+            </Section>
+          )}
+          <Section title="Year by year" note="Contributions per calendar year.">
+            <BarList rows={[...github.years].reverse().map((y) => ({ key: String(y.year), label: y.year, value: y.total, text: y.total.toLocaleString('en-US') }))} />
+          </Section>
         </>
       )}
 
-      {activity && activity.days.length > 0 && <ActivityBars activity={activity} />}
-      {languages && <Languages {...languages} />}
+      {activity && activity.days.length > 0 && (
+        <Section title="Time in the editor" note={`${formatDuration(activity.totalSeconds)} over the last ${plural(activity.days.length, 'day')}, tracked by WakaTime.`}>
+          <ActivityBars activity={activity} />
+        </Section>
+      )}
+      {languages && (
+        <Section title="Languages" note={languages.source}>
+          <Languages shares={languages.shares} />
+        </Section>
+      )}
 
       <p className="coding-more">
         <a href={`https://github.com/${githubUser}`} target="_blank" rel="noreferrer" className="btn btn--light">

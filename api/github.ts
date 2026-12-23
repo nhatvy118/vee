@@ -18,10 +18,7 @@ type RepoNode = {
 type Level = 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE'
 type User = {
   createdAt: string
-  repositories: {
-    totalCount: number
-    nodes: { languages: { edges: { size: number; node: { name: string; color: string | null } }[] } }[]
-  }
+  repositories: { totalCount: number }
   pinnedItems: { nodes: RepoNode[] }
   contributionsCollection: {
     totalCommitContributions: number
@@ -39,22 +36,28 @@ type User = {
       contributions: { totalCount: number }
     }[]
   }
-} & Record<`y${number}`, { contributionCalendar: { totalContributions: number } }>
+} & Record<
+  `y${number}`,
+  {
+    contributionCalendar: { totalContributions: number }
+    commitContributionsByRepository: { repository: { isPrivate: boolean; primaryLanguage: Lang }; contributions: { totalCount: number } }[]
+  }
+>
 
 const repoFields = 'name description url homepageUrl stargazerCount primaryLanguage { name color }'
 
 // One aliased contributionsCollection per calendar year, because one collection spans at most a year.
 export function buildQuery(years: number[]): string {
   const perYear = years
-    .map((y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { contributionCalendar { totalContributions } }`)
+    .map((y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") {
+      contributionCalendar { totalContributions }
+      commitContributionsByRepository(maxRepositories: 100) { repository { isPrivate primaryLanguage { name color } } contributions { totalCount } }
+    }`)
     .join('\n    ')
   return `query($login: String!) {
   user(login: $login) {
     createdAt
-    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
-      totalCount
-      nodes { languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } } }
-    }
+    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount }
     pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { ${repoFields} } } }
     contributionsCollection {
       totalCommitContributions
@@ -95,12 +98,16 @@ const toRepo = (r: RepoNode): Repo => ({
 export function toPayload(user: User, years: number[]): GithubPayload {
   const c = user.contributionsCollection
 
-  const bytes = new Map<string, { color: string; bytes: number }>()
-  for (const repo of user.repositories.nodes)
-    for (const { size, node } of repo.languages.edges) {
-      const entry = bytes.get(node.name) ?? { color: node.color ?? '', bytes: 0 }
-      entry.bytes += size
-      bytes.set(node.name, entry)
+  // Commits per language over every year, each repository counted under its main language, so
+  // repositories I contribute to but do not own count too.
+  const commits = new Map<string, { color: string; commits: number }>()
+  for (const year of years)
+    for (const { repository, contributions } of user[`y${year}`].commitContributionsByRepository) {
+      const lang = repository.primaryLanguage
+      if (repository.isPrivate || !lang) continue
+      const entry = commits.get(lang.name) ?? { color: lang.color ?? '', commits: 0 }
+      entry.commits += contributions.totalCount
+      commits.set(lang.name, entry)
     }
 
   return {
@@ -134,7 +141,7 @@ export function toPayload(user: User, years: number[]): GithubPayload {
         commits: r.contributions.totalCount,
       })),
     pinned: user.pinnedItems.nodes.map(toRepo),
-    languages: [...bytes].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.bytes - a.bytes),
+    languages: [...commits].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.commits - a.commits),
   }
 }
 
