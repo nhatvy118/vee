@@ -42,7 +42,7 @@ export default function Layout() {
       <header className="nav-wrap">
         <nav className={`nav ${open ? 'nav--open' : ''}`}>
           <button className="nav__menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Open menu">
-            ☰
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           </button>
           <ul className="nav__links">
             {nav.map((item) => (
