@@ -1,11 +1,30 @@
-import { githubUser } from './projects'
-
-// GitHub's public API has no contribution calendar, so this reads the public profile calendar
-// through github-contributions-api.jogruber.de (free, CORS enabled). Only public activity is
-// counted unless "Private contributions" is turned on in the GitHub profile settings.
+// Turns the contribution days from /api/github into the grid GitHub draws on a profile.
 
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
-export type Calendar = { total: number; weeks: (Day | null)[][]; months: { label: string; week: number }[] }
+export type Calendar = {
+  total: number
+  weeks: (Day | null)[][]
+  months: { label: string; week: number }[]
+  streak: { current: number; longest: number }
+}
+
+// Days in a row with at least one contribution. Today without one yet does not break the current streak.
+export function toStreak(days: Day[]): Calendar['streak'] {
+  let longest = 0
+  let run = 0
+  for (const d of days) {
+    run = d.count > 0 ? run + 1 : 0
+    longest = Math.max(longest, run)
+  }
+  let i = days.length - 1
+  if (i >= 0 && days[i].count === 0) i--
+  let current = 0
+  while (i >= 0 && days[i].count > 0) {
+    current++
+    i--
+  }
+  return { current, longest }
+}
 
 const monthName = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
 
@@ -23,21 +42,5 @@ export function toCalendar(total: number, days: Day[]): Calendar {
   })
   // A partial first month whose label would collide with the next one is dropped, as on GitHub.
   if (months.length > 1 && months[1].week - months[0].week < 3) months.shift()
-  return { total, weeks, months }
-}
-
-let cache: Promise<Calendar> | undefined
-
-export function loadCalendar(): Promise<Calendar> {
-  cache ??= fetch(`https://github-contributions-api.jogruber.de/v4/${githubUser}?y=last`)
-    .then((res) => {
-      if (!res.ok) throw new Error(`Contributions API responded ${res.status}`)
-      return res.json() as Promise<{ total: { lastYear: number }; contributions: Day[] }>
-    })
-    .then((data) => toCalendar(data.total.lastYear, data.contributions))
-    .catch((err) => {
-      cache = undefined
-      throw err
-    })
-  return cache
+  return { total, weeks, months, streak: toStreak(days) }
 }

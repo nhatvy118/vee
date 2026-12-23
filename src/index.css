@@ -354,6 +354,7 @@ p {
 /* Timeline */
 .timeline {
   position: relative;
+  max-width: 760px;
   margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
@@ -467,6 +468,201 @@ p {
   color: var(--muted);
 }
 
+/* Coding */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat__value {
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.stat__label {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.coding-block {
+  margin-top: 3rem;
+}
+
+.coding-block h2 {
+  margin-bottom: 0.4rem;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 120px;
+  margin-top: 1.25rem;
+}
+
+.bars__bar {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  opacity: 0.85;
+}
+
+.bars__bar:hover {
+  opacity: 1;
+}
+
+.lang-bar {
+  display: flex;
+  height: 10px;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.lang-bar span + span {
+  border-left: 2px solid var(--bg);
+}
+
+.lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.lang-dot {
+  display: inline-block;
+  background: var(--muted);
+  width: 10px;
+  height: 10px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+}
+
+.coding-breakdown {
+  margin: -1.75rem 0 0;
+  font-size: 0.9rem;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.repo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.repo-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.repo-card p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.repo-card .repo-card__meta {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.coding-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 3rem;
+}
+
+.bar-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.bar-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) 1fr 5.5rem;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.bar-list__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-list__label a:hover {
+  color: var(--accent);
+}
+
+.bar-list__track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.bar-list__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.bar-list__value {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.coding-more {
+  margin-top: 3rem;
+}
+
 /* GitHub activity */
 .contrib {
   --cell: 11px;
@@ -566,23 +762,6 @@ p {
   margin: 0.4rem 0 0;
 }
 
-.project-row h3 a:hover,
-.project-row__meta a:hover {
-  color: var(--accent);
-}
-
-.project-row__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.85rem;
-}
-
-.project-row__meta:empty {
-  display: none;
-}
-
 .post-row__arrow {
   transition: transform 0.15s;
 }
@@ -634,6 +813,7 @@ p {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
   gap: 4rem;
+  margin-bottom: 4rem;
 }
 
 .about__side {
@@ -968,8 +1148,7 @@ p {
     gap: 0.25rem 1rem;
   }
 
-  .post-row time,
-  .project-row__period {
+  .post-row time {
     grid-column: 1 / -1;
   }
 }

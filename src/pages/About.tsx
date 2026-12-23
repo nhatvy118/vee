@@ -40,11 +40,9 @@ export default function About() {
           )}
         </aside>
       </div>
-      <div className="page--narrow">
-        <Timeline title="Experience" entries={experience} />
-        <Timeline title="Education" entries={education} />
-        <Timeline title="Awards" entries={awards} />
-      </div>
+      <Timeline title="Experience" entries={experience} />
+      <Timeline title="Education" entries={education} />
+      <Timeline title="Awards" entries={awards} />
     </article>
   )
 }

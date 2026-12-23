@@ -11,8 +11,8 @@ export default function Home() {
         </h1>
         <p className="lead">{profile.intro}</p>
         <div className="actions">
-          <Link to="/projects" className="btn btn--dark">
-            View projects
+          <Link to="/coding" className="btn btn--dark">
+            See my coding
           </Link>
           <Link to="/contact" className="btn btn--light">
             Get in touch

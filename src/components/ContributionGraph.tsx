@@ -1,19 +1,9 @@
-import { useEffect, useState } from 'react'
-import { loadCalendar, type Calendar } from '../content/contributions'
-import { githubUser } from '../content/projects'
+import type { Calendar } from '../content/contributions'
+import { githubUser } from '../content/github'
 
 const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
-// Renders nothing until the calendar loads, and nothing if it fails: the project list still stands.
-export default function ContributionGraph() {
-  const [calendar, setCalendar] = useState<Calendar | null>(null)
-
-  useEffect(() => {
-    loadCalendar().then(setCalendar, () => setCalendar(null))
-  }, [])
-
-  if (!calendar) return null
-
+export default function ContributionGraph({ calendar }: { calendar: Calendar }) {
   return (
     <section className="contrib" aria-label="GitHub activity">
       <p className="contrib__total">
