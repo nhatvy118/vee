@@ -27,6 +27,6 @@ export const profile = {
   languages: toList(meta.languages),
   socials: Object.entries(socialLabels)
     .filter(([key]) => meta[key])
-    .map(([key, label]) => ({ label, href: meta[key] })),
+    .map(([key, label]) => ({ key, label, href: meta[key] })),
   body: resolveImages(dir, body),
 }

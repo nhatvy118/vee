@@ -8,6 +8,8 @@ skills: Golang, C++, Java, PostgreSQL, MySQL, Kubernetes, OpenTelemetry, Grafana
 languages: English (IELTS 6.0)
 github: https://github.com/nhatvy118
 linkedin: https://www.linkedin.com/in/vyhuynh1108/
+instagram: https://www.instagram.com/veequin_1108/
+threads: https://www.threads.com/@veequin_1108
 cv:
 avatar: ./avatar.jpg
 ---

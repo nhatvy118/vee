@@ -711,35 +711,186 @@ p {
 }
 
 /* Contact */
-.contact-list {
-  margin: 2.5rem 0 0;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mail-card {
+  position: relative;
+  overflow: hidden;
+  margin: 3rem 0 1.25rem;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #1a1917;
+  color: #fbfaf7;
+  box-shadow: var(--shadow-md);
+}
+
+.mail-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -15% -60% auto;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+.mail-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mail-card .eyebrow {
+  margin: 0 0 0.75rem;
+  color: rgb(251 250 247 / 0.6);
+}
+
+.mail-card__address {
+  display: inline-block;
+  font-size: clamp(1.5rem, 4.4vw, 2.75rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+
+.mail-card__address:hover {
+  background-size: 100% 2px;
+}
+
+.mail-card .actions {
+  margin-top: 1.75rem;
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn--accent:hover {
+  background: color-mix(in srgb, var(--accent) 85%, #fff);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.btn--ghost:hover {
+  border-color: currentColor;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
-.contact-list a {
+.social-card {
+  --brand: var(--text);
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--line);
-  transition: color 0.15s var(--ease);
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
-.contact-list .eyebrow {
-  margin: 0;
+.social-card--linkedin { --brand: #0a66c2; }
+.social-card--facebook { --brand: #1877f2; }
+.social-card--instagram { --brand: #d62976; }
+
+.social-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--brand) 40%, var(--line));
+  box-shadow: var(--shadow-md);
 }
 
-.contact-list__value {
-  font-size: 1.15rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
+.social-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease);
 }
 
-.contact-list a:hover .contact-list__value {
-  color: var(--accent);
+.social-card:hover .social-card__icon {
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.social-card--instagram:hover .social-card__icon {
+  background: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5);
+  color: #fff;
+}
+
+.social-card__text {
+  display: grid;
+  min-width: 0;
+}
+
+.social-card__name {
+  font-weight: 600;
+}
+
+.social-card__handle {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-card__arrow {
+  margin-left: auto;
+  color: var(--muted);
+  transition:
+    transform 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.social-card:hover .social-card__arrow {
+  transform: translateX(3px);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-card,
+  .social-card__arrow,
+  .mail-card__address {
+    transition: none;
+  }
+
+  .social-card:hover {
+    transform: none;
+  }
 }
 
 /* Mobile */
