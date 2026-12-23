@@ -538,7 +538,8 @@ p {
 
 .timeline__media img {
   display: block;
-  width: 220px;
+  width: 280px;
+  max-width: 100%;
   height: auto;
 }
 
