@@ -1,4 +1,4 @@
-import type { GithubPayload, Repo } from '../src/content/github-payload.ts'
+import type { GithubPayload } from '../src/content/github-payload.ts'
 
 // GET /api/github: the owner's GitHub numbers for the Coding page, read from the GitHub GraphQL API
 // with GITHUB_TOKEN (a fine-grained token with public read-only access, set in Vercel's
@@ -7,19 +7,10 @@ import type { GithubPayload, Repo } from '../src/content/github-payload.ts'
 const login = 'nhatvy118'
 
 type Lang = { name: string; color: string | null } | null
-type RepoNode = {
-  name: string
-  description: string | null
-  url: string
-  homepageUrl: string | null
-  stargazerCount: number
-  primaryLanguage: Lang
-}
 type Level = 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE'
 type User = {
   createdAt: string
   repositories: { totalCount: number }
-  pinnedItems: { nodes: RepoNode[] }
   contributionsCollection: {
     totalCommitContributions: number
     totalPullRequestContributions: number
@@ -44,7 +35,6 @@ type User = {
   }
 >
 
-const repoFields = 'name description url homepageUrl stargazerCount primaryLanguage { name color }'
 
 // One aliased contributionsCollection per calendar year, because one collection spans at most a year.
 export function buildQuery(years: number[]): string {
@@ -58,7 +48,6 @@ export function buildQuery(years: number[]): string {
   user(login: $login) {
     createdAt
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount }
-    pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { ${repoFields} } } }
     contributionsCollection {
       totalCommitContributions
       totalPullRequestContributions
@@ -84,16 +73,6 @@ const levels: Record<Level, 0 | 1 | 2 | 3 | 4> = {
   THIRD_QUARTILE: 3,
   FOURTH_QUARTILE: 4,
 }
-
-const toRepo = (r: RepoNode): Repo => ({
-  name: r.name,
-  description: r.description ?? '',
-  url: r.url,
-  homepage: r.homepageUrl ?? '',
-  stars: r.stargazerCount,
-  language: r.primaryLanguage?.name ?? '',
-  color: r.primaryLanguage?.color ?? '',
-})
 
 export function toPayload(user: User, years: number[]): GithubPayload {
   const c = user.contributionsCollection
@@ -140,7 +119,6 @@ export function toPayload(user: User, years: number[]): GithubPayload {
         color: r.repository.primaryLanguage?.color ?? '',
         commits: r.contributions.totalCount,
       })),
-    pinned: user.pinnedItems.nodes.map(toRepo),
     languages: [...commits].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.commits - a.commits),
   }
 }

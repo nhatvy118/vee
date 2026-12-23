@@ -515,64 +515,67 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-.repo-list {
+.highlight-list {
+  display: grid;
+  gap: 2rem;
   margin: 0;
   padding: 0;
-  margin-top: -0.85rem;
   list-style: none;
 }
 
-.repo-row {
+.highlight {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-  align-items: baseline;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
   gap: 1rem;
-  margin-inline: -1rem;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
-  transition: background 0.2s var(--ease);
 }
 
-.repo-row:hover {
-  background: var(--surface);
-}
-
-.repo-row__index {
+.highlight__index {
+  padding-top: 0.3rem;
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
-.repo-row__name {
-  font-weight: 600;
+.highlight__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.highlight__title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   transition: color 0.15s;
 }
 
-.repo-row__desc {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.88rem;
+.highlight__title a:hover {
+  color: var(--accent);
 }
 
-.repo-row__meta {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
-
-.repo-row__arrow {
+.highlight__arrow {
   transition: transform 0.15s var(--ease);
 }
 
-.repo-row:hover .repo-row__name {
-  color: var(--accent);
+.highlight__title a:hover .highlight__arrow {
+  transform: translate(2px, -2px);
 }
 
-.repo-row:hover .repo-row__arrow {
-  transform: translate(2px, -2px);
-  color: var(--accent);
+.highlight__body {
+  margin-top: 0.4rem;
+}
+
+.highlight__body > :first-child {
+  margin-top: 0;
+}
+
+.highlight__body > :last-child {
+  margin-bottom: 0;
+}
+
+.highlight__meta {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
 }
 
 .bars {
@@ -838,6 +841,28 @@ p {
   align-items: start;
 }
 
+.toolkit {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.toolkit__row dt {
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toolkit__row dd {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
 /* Memories */
 .year {
   margin-bottom: 1.5rem;
@@ -1067,9 +1092,6 @@ p {
     padding: 2.25rem 0;
   }
 
-  .repo-row__meta > span {
-    display: none;
-  }
 
   .nav {
     flex-wrap: wrap;

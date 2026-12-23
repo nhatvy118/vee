@@ -5,6 +5,18 @@ const files = import.meta.glob<string>('/content/about/about.md', { query: '?raw
 const [path, raw] = Object.entries(files)[0] ?? ['/content/about/about.md', '']
 const { dir, meta, body } = parseDoc(path, raw)
 
+// "Code = Go, C++ | Data = MySQL" -> [{ label: 'Code', items: ['Go', 'C++'] }, …]; a plain list becomes one unlabelled group.
+const toGroups = (value?: string) =>
+  (value ?? '')
+    .split('|')
+    .map((part) => {
+      const i = part.indexOf('=')
+      return i < 0
+        ? { label: '', items: toList(part) }
+        : { label: part.slice(0, i).trim(), items: toList(part.slice(i + 1)) }
+    })
+    .filter((g) => g.items.length > 0)
+
 const socialLabels: Record<string, string> = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
@@ -23,7 +35,7 @@ export const profile = {
   email: meta.email || '',
   cv: resolveMedia(dir, meta.cv || ''),
   avatar: resolveMedia(dir, meta.avatar || ''),
-  skills: toList(meta.skills),
+  skills: toGroups(meta.skills),
   languages: toList(meta.languages),
   socials: Object.entries(socialLabels)
     .filter(([key]) => meta[key])

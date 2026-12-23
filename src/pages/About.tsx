@@ -11,28 +11,20 @@ export default function About() {
       <div className="about">
         <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.body) }} />
         <aside className="about__side">
-          <div>
-            <p className="eyebrow">Skills</p>
-            <div className="tags">
-              {profile.skills.map((s) => (
-                <span key={s} className="tag">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-          {profile.languages.length > 0 && (
-            <div>
-              <p className="eyebrow">Languages</p>
-              <div className="tags">
-                {profile.languages.map((l) => (
-                  <span key={l} className="tag">
-                    {l}
-                  </span>
-                ))}
+          <dl className="toolkit">
+            {profile.skills.map((g) => (
+              <div key={g.label || 'skills'} className="toolkit__row">
+                <dt>{g.label || 'Skills'}</dt>
+                <dd>{g.items.join(' · ')}</dd>
               </div>
-            </div>
-          )}
+            ))}
+            {profile.languages.length > 0 && (
+              <div className="toolkit__row">
+                <dt>Speaks</dt>
+                <dd>{profile.languages.join(' · ')}</dd>
+              </div>
+            )}
+          </dl>
           {profile.cv && (
             <a href={profile.cv} className="btn btn--dark" target="_blank" rel="noreferrer">
               Download CV

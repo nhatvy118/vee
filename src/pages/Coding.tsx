@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import ContributionGraph from '../components/ContributionGraph'
+import { type Highlight, highlights } from '../content/highlights'
+import { renderMarkdown } from '../lib/markdown'
 import { githubUser, loadGithub, type Github, type Share } from '../content/github'
 import { activityUrl, formatDuration, languagesUrl, loadActivity, loadLanguages, type Activity } from '../content/wakatime'
 
@@ -56,30 +58,34 @@ function Breakdown({ totals }: { totals: Github['totals'] }) {
   )
 }
 
-function Pinned({ repos }: { repos: Github['pinned'] }) {
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+function Highlights({ items }: { items: Highlight[] }) {
   return (
-    <ol className="repo-list">
-      {repos.map((r, i) => (
-        <li key={r.name}>
-          <a className="repo-row" href={r.homepage || r.url} target="_blank" rel="noreferrer">
-            <span className="repo-row__index">{String(i + 1).padStart(2, '0')}</span>
-            <span>
-              <span className="repo-row__name">{r.name}</span>
-              {r.description && <span className="repo-row__desc muted">{r.description}</span>}
-            </span>
-            <span className="repo-row__meta muted">
-              {r.language && (
-                <span>
-                  <span className="lang-dot" style={{ background: r.color || undefined }} />
-                  {r.language}
-                </span>
+    <ol className="highlight-list">
+      {items.map((h, i) => (
+        <li key={h.slug} className="highlight">
+          <span className="highlight__index">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 className="highlight__title">
+              {h.link ? (
+                <a href={h.link} target="_blank" rel="noreferrer">
+                  {h.title}
+                  <svg className="highlight__arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+                    <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </a>
+              ) : (
+                h.title
               )}
-              {r.stars > 0 && <span>★ {r.stars}</span>}
-              <svg className="repo-row__arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden>
-                <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
-            </span>
-          </a>
+            </h3>
+            {h.body.trim() && <div className="prose highlight__body" dangerouslySetInnerHTML={{ __html: renderMarkdown(h.body) }} />}
+            {(h.date || h.tags.length > 0) && (
+              <p className="highlight__meta muted">
+                {[h.date && monthFormat.format(new Date(`${h.date}-01T00:00:00Z`)), ...h.tags].filter(Boolean).join(' · ')}
+              </p>
+            )}
+          </div>
         </li>
       ))}
     </ol>
@@ -165,16 +171,17 @@ export default function Coding() {
         {github && <Figure value={String(github.publicRepos)} label="public repositories" />}
       </div>
 
+      {highlights.length > 0 && (
+        <Section title="Highlights" note="Work I am proud of.">
+          <Highlights items={highlights} />
+        </Section>
+      )}
+
       {github && (
         <>
           <Section title="Activity" note={<Breakdown totals={github.totals} />}>
             <ContributionGraph calendar={github.calendar} />
           </Section>
-          {github.pinned.length > 0 && (
-            <Section title="Featured work" note="Projects I picked to show on GitHub.">
-              <Pinned repos={github.pinned} />
-            </Section>
-          )}
           {github.topRepos.length > 0 && (
             <Section title="Most active" note="Repositories I committed to most in the last year.">
               <BarList
