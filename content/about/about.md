@@ -10,6 +10,7 @@ github: https://github.com/nhatvy118
 linkedin: https://www.linkedin.com/in/vyhuynh1108/
 instagram: https://www.instagram.com/veequin_1108/
 threads: https://www.threads.com/@veequin_1108
+facebook: https://www.facebook.com/huynh.vy.566148
 cv:
 avatar: ./avatar.jpg
 ---

@@ -16,6 +16,7 @@ export type Entry = {
   skills: string[]
   logo: string
   url: string
+  image: string
   body: string
 }
 
@@ -36,6 +37,7 @@ const entries: Entry[] = toDocs(files)
     skills: toList(meta.skills),
     logo: resolveMedia(dir, meta.logo || ''),
     url: meta.url || '',
+    image: resolveMedia(dir, meta.image || ''),
     body: resolveImages(dir, body),
   }))
   .sort((a, b) => b.start.localeCompare(a.start))

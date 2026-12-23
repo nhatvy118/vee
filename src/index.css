@@ -524,6 +524,29 @@ p {
   font-size: 0.75rem;
 }
 
+.timeline__media {
+  display: inline-block;
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.timeline__media img {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
+.timeline__media:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
 /* Posts */
 .post-list {
   border-top: 1px solid var(--line);

@@ -31,6 +31,11 @@ export default function Timeline({ title, entries }: { title: string; entries: E
               {e.kind && ` · ${e.kind}`}
             </p>
             <p className="timeline__meta">{[e.period, e.location].filter(Boolean).join(' · ')}</p>
+            {e.image && (
+              <a className="timeline__media" href={e.image} target="_blank" rel="noreferrer">
+                <img src={e.image} alt={`${e.title} certificate`} loading="lazy" />
+              </a>
+            )}
             {e.body && <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(e.body) }} />}
             {e.skills.length > 0 && (
               <div className="tags">
