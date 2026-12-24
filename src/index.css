@@ -792,6 +792,10 @@ p {
   font-size: 1.05rem;
 }
 
+.prose :is(p, li) {
+  line-height: 1.5;
+}
+
 .prose :is(h2, h3) {
   margin: 2.2rem 0 0.8rem;
 }
